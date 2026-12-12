@@ -10,7 +10,15 @@ import com.anash.expense_tracker.repository.CategoryRepository;
 import com.anash.expense_tracker.repository.TransactionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.anash.expense_tracker.exception.BadRequestException;
+import com.anash.expense_tracker.repository.TransactionSpecifications;
+import org.springframework.data.domain.Sort;
+import com.anash.expense_tracker.entity.TransactionType;
+import com.anash.expense_tracker.exception.BadRequestException;
+import com.anash.expense_tracker.repository.TransactionSpecifications;
+import org.springframework.data.domain.Sort;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -29,9 +37,17 @@ public class TransactionService {
     }
 
     @Transactional(readOnly = true)
-    public List<TransactionResponse> getAll() {
+    public List<TransactionResponse> getAll(LocalDate from, LocalDate to,
+                                            Long categoryId, TransactionType type) {
+        if (from != null && to != null && from.isAfter(to)) {
+            throw new BadRequestException("'from' date must not be after 'to' date");
+        }
+
         User user = currentUserService.getCurrentUser();
-        return transactionRepository.findByUserIdOrderByTransactionDateDescIdDesc(user.getId())
+        Sort sort = Sort.by(Sort.Direction.DESC, "transactionDate", "id");
+
+        return transactionRepository
+                .findAll(TransactionSpecifications.withFilters(user.getId(), from, to, categoryId, type), sort)
                 .stream()
                 .map(this::toResponse)
                 .toList();
