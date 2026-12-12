@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
 import api from '../api/axios'
 import BudgetCard from '../components/BudgetCard'
 import ExpensePieChart from '../components/ExpensePieChart'
@@ -9,8 +8,7 @@ import { useAuth } from '../context/AuthContext'
 import { parseError } from '../utils/errors'
 
 export default function Dashboard() {
-    const { user, logout } = useAuth()
-    const navigate = useNavigate()
+    const { user } = useAuth()
 
     const today = new Date()
     const [month, setMonth] = useState(today.getMonth() + 1)
@@ -47,10 +45,6 @@ export default function Dashboard() {
         setYear(newYear)
     }
 
-    const handleLogout = () => {
-        logout()
-        navigate('/login')
-    }
 
     const showAlert = budget && budget.alertLevel !== 'NONE'
     const alertStyle =
@@ -59,18 +53,13 @@ export default function Dashboard() {
             : 'border-amber-300 bg-amber-50 text-amber-800'
 
     return (
-        <div className="min-h-screen bg-slate-100 p-4 sm:p-8">
+        <div className="p-4 sm:p-8">
             <div className="mx-auto max-w-5xl space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <h1 className="text-2xl font-bold text-slate-800">Welcome, {user.name}</h1>
                     <div className="flex items-center gap-3">
                         <MonthPicker month={month} year={year} onChange={handleMonthChange} />
-                        <button
-                            onClick={handleLogout}
-                            className="rounded bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-700"
-                        >
-                            Logout
-                        </button>
+
                     </div>
                 </div>
 
