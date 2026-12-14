@@ -32,11 +32,11 @@ export default function Login() {
     const hasFieldErrors = Object.keys(error.fields).length > 0
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
+        <div className="flex min-h-screen items-center justify-center bg-blue-200 px-4 ">
             <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="w-full max-w-md space-y-4 rounded-xl bg-white p-8 shadow"
+                className="w-full max-w-md space-y-4 rounded-xl bg-white p-8 shadow-lg shadow-blue-500/30"
             >
                 <h1 className="text-2xl font-bold text-slate-800">Login</h1>
 
@@ -64,7 +64,7 @@ export default function Login() {
                 <button
                     type="submit"
                     disabled={loading}
-                    className="w-full rounded bg-indigo-600 py-2 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                    className="w-full rounded-xl bg-sky-500 py-2 font-extrabold uppercase text-white hover:bg-sky-800 disabled:opacity-60 "
                 >
                     {loading ? 'Logging in...' : 'Login'}
                 </button>
